@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-surface-900 text-white font-sans antialiased;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    @apply bg-surface-800/80 backdrop-blur-md border border-white/10 shadow-card;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-surface-950;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-brand-primary/50 rounded-full hover:bg-brand-primary;
+}
+
+/* Focus Ring */
+*:focus-visible {
+  @apply outline-none ring-2 ring-brand-primary/50 ring-offset-2 ring-offset-surface-900;
+}
