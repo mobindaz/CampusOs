@@ -1,8 +1,7 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { BookListItem, BOOK_CATEGORY_LABELS, getBookStatusColor } from '../../../types/library.types';
 import { Badge } from '../../../components/shared/Badge';
 import { MoreHorizontal, Edit, Trash2, ArrowRightLeft } from 'lucide-react';
-import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
 
 interface BookTableRowProps {
   book: BookListItem;
@@ -12,6 +11,8 @@ interface BookTableRowProps {
 }
 
 export const BookTableRow: React.FC<BookTableRowProps> = ({ book, onEdit, onDelete, onIssue }) => {
+  const [open, setOpen] = useState(false);
+
   return (
     <tr className="border-b border-slate-800/50 hover:bg-slate-800/20 transition-colors">
       <td className="p-4">
@@ -43,38 +44,41 @@ export const BookTableRow: React.FC<BookTableRowProps> = ({ book, onEdit, onDele
         </div>
       </td>
       <td className="p-4 text-slate-300 text-sm">{book.rackLocation}</td>
-      <td className="p-4 text-right">
-        <DropdownMenu.Root>
-          <DropdownMenu.Trigger asChild>
-            <button className="p-2 hover:bg-slate-700 rounded-md text-slate-400 transition-colors">
-              <MoreHorizontal className="w-4 h-4" />
+      <td className="p-4 text-right relative">
+        <button 
+          onClick={() => setOpen(!open)}
+          className="p-2 hover:bg-slate-700 rounded-md text-slate-400 transition-colors"
+        >
+          <MoreHorizontal className="w-4 h-4" />
+        </button>
+
+        {open && (
+          <div 
+            onClick={() => setOpen(false)}
+            className="absolute right-4 top-12 bg-[#1E293B] border border-slate-700 rounded-md shadow-xl py-1 min-w-[160px] z-50 text-left"
+          >
+            <button
+              className="w-full px-3 py-2 text-sm text-slate-300 hover:bg-slate-700 hover:text-white flex items-center gap-2 disabled:opacity-50"
+              onClick={() => onIssue(book)}
+              disabled={book.availableCopies <= 0}
+            >
+              <ArrowRightLeft className="w-4 h-4" /> Issue Book
             </button>
-          </DropdownMenu.Trigger>
-          <DropdownMenu.Portal>
-            <DropdownMenu.Content className="bg-[#1E293B] border border-slate-700 rounded-md shadow-xl py-1 min-w-[160px] z-50">
-              <DropdownMenu.Item
-                className="px-3 py-2 text-sm text-slate-300 hover:bg-slate-700 hover:text-white cursor-pointer flex items-center gap-2 outline-none"
-                onClick={() => onIssue(book)}
-                disabled={book.availableCopies <= 0}
-              >
-                <ArrowRightLeft className="w-4 h-4" /> Issue Book
-              </DropdownMenu.Item>
-              <DropdownMenu.Item
-                className="px-3 py-2 text-sm text-slate-300 hover:bg-slate-700 hover:text-white cursor-pointer flex items-center gap-2 outline-none"
-                onClick={() => onEdit(book)}
-              >
-                <Edit className="w-4 h-4" /> Edit Details
-              </DropdownMenu.Item>
-              <DropdownMenu.Separator className="h-px bg-slate-700 my-1" />
-              <DropdownMenu.Item
-                className="px-3 py-2 text-sm text-red-400 hover:bg-slate-700 hover:text-red-300 cursor-pointer flex items-center gap-2 outline-none"
-                onClick={() => onDelete(book.id)}
-              >
-                <Trash2 className="w-4 h-4" /> Delete
-              </DropdownMenu.Item>
-            </DropdownMenu.Content>
-          </DropdownMenu.Portal>
-        </DropdownMenu.Root>
+            <button
+              className="w-full px-3 py-2 text-sm text-slate-300 hover:bg-slate-700 hover:text-white flex items-center gap-2"
+              onClick={() => onEdit(book)}
+            >
+              <Edit className="w-4 h-4" /> Edit Details
+            </button>
+            <div className="h-px bg-slate-700 my-1" />
+            <button
+              className="w-full px-3 py-2 text-sm text-red-400 hover:bg-slate-700 hover:text-red-300 flex items-center gap-2"
+              onClick={() => onDelete(book.id)}
+            >
+              <Trash2 className="w-4 h-4" /> Delete
+            </button>
+          </div>
+        )}
       </td>
     </tr>
   );

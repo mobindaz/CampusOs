@@ -76,7 +76,10 @@ export interface StudentExport {
   format: 'excel' | 'pdf';
 }
 
-export interface CreateStudentRequest extends Omit<StudentDetail, 'id' | 'departmentName' | 'avatarUrl'> {}
+export interface CreateStudentRequest extends Omit<StudentDetail, 'id' | 'departmentName' | 'avatarUrl' | 'status' | 'enrollmentNumber'> {
+  status?: StudentStatus;
+  enrollmentNumber?: string;
+}
 export interface UpdateStudentRequest extends Partial<CreateStudentRequest> {}
 
 export interface StudentsQueryParams {

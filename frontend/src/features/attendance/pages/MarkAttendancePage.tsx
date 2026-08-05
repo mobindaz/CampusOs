@@ -4,7 +4,7 @@ import { ArrowLeft } from 'lucide-react';
 import { BulkAttendanceGrid } from '../components/BulkAttendanceGrid';
 import { AttendanceType } from '../../../types/attendance.types';
 import { Select } from '../../../components/shared/Select';
-import { format } from 'date-fns';
+import { formatDate } from '../../../lib/helpers/dateHelpers';
 
 // Mock data for demonstration - in real app, fetch students based on selected course/section
 const MOCK_STUDENTS = [

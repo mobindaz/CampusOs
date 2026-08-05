@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowLeft, MapPin, Clock, ShieldCheck, Tag, Info, AlertTriangle, Eye, Image as ImageIcon } from 'lucide-react';
-import { formatDistanceToNow, format } from 'date-fns';
 import { useMarketplaceItem } from '../hooks/useMarketplaceItem';
 import { ContactSellerModal } from '../components/ContactSellerModal';
 import { 
@@ -188,7 +187,7 @@ export const MarketplaceItemDetailPage: React.FC = () => {
               </div>
               <div className="flex items-center text-slate-300">
                 <Clock size={18} className="mr-3 text-slate-500 shrink-0" />
-                <span>Listed {formatDistanceToNow(new Date(item.createdAt), { addSuffix: true })}</span>
+                <span>Listed {new Date(item.createdAt).toLocaleString()}</span>
               </div>
             </div>
 

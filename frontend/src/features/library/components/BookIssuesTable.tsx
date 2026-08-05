@@ -3,7 +3,7 @@ import { BookIssue, BORROW_STATUS_LABELS, getBorrowStatusColor, BorrowStatus } f
 import { Badge } from '../../../components/shared/Badge';
 import { EmptyState } from '../../../components/shared/EmptyState';
 import { ClipboardList, Undo2, DollarSign } from 'lucide-react';
-import { format } from 'date-fns';
+import { formatDate } from '../../../lib/helpers/dateHelpers';
 
 interface BookIssuesTableProps {
   issues: BookIssue[];
@@ -54,9 +54,9 @@ export const BookIssuesTable: React.FC<BookIssuesTableProps> = ({ issues, isLoad
                 <Badge variant="outline" className="text-[10px] mt-1">{issue.borrowerType}</Badge>
               </td>
               <td className="p-4 text-sm text-slate-300">
-                <p>Issued: {format(new Date(issue.issueDate), 'MMM d, yyyy')}</p>
+                <p>Issued: {formatDate(issue.issueDate)}</p>
                 <p className={`font-medium ${new Date() > new Date(issue.dueDate) && issue.status === BorrowStatus.Issued ? 'text-red-400' : ''}`}>
-                  Due: {format(new Date(issue.dueDate), 'MMM d, yyyy')}
+                  Due: {formatDate(issue.dueDate)}
                 </p>
               </td>
               <td className="p-4">

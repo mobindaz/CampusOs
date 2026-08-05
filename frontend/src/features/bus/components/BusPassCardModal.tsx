@@ -2,7 +2,7 @@ import React from 'react';
 import { BusPass } from '../../../types/bus.types';
 import { Modal } from '../../../components/shared/Modal';
 import { Printer, QrCode } from 'lucide-react';
-import { format } from 'date-fns';
+import { formatDate } from '../../../lib/helpers/dateHelpers';
 
 interface BusPassCardModalProps {
   isOpen: boolean;
@@ -55,13 +55,13 @@ export const BusPassCardModal: React.FC<BusPassCardModalProps> = ({ isOpen, onCl
                 <div>
                   <p className="text-xs text-slate-400 uppercase print:text-gray-500">Valid From</p>
                   <p className="text-sm font-medium text-slate-200 print:text-black">
-                    {format(new Date(pass.validFrom), 'dd MMM yyyy')}
+                  <span className="text-white font-medium">{formatDate(pass.validFrom)}</span>
                   </p>
                 </div>
                 <div>
                   <p className="text-xs text-slate-400 uppercase print:text-gray-500">Valid To</p>
                   <p className="text-sm font-medium text-slate-200 print:text-black">
-                    {format(new Date(pass.validTo), 'dd MMM yyyy')}
+                    {formatDate(pass.validTo)}
                   </p>
                 </div>
               </div>

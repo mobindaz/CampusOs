@@ -1,7 +1,7 @@
 import React from 'react';
 import { AttendanceRecord, getAttendanceStatusColor, ATTENDANCE_STATUS_LABELS, ATTENDANCE_TYPE_LABELS } from '../../../types/attendance.types';
 import { Badge } from '../../../components/shared/Badge';
-import { format } from 'date-fns';
+import { formatDate } from '../../../lib/helpers/dateHelpers';
 
 interface AttendanceTableRowProps {
   record: AttendanceRecord;
@@ -16,7 +16,7 @@ export const AttendanceTableRow: React.FC<AttendanceTableRowProps> = ({ record }
           <p className="text-xs text-slate-400">{record.studentRollNo}</p>
         </div>
       </td>
-      <td className="p-4 text-slate-300">{format(new Date(record.date), 'MMM dd, yyyy')}</td>
+      <td className="p-4 text-slate-300">{formatDate(record.date)}</td>
       <td className="p-4 text-slate-300">
         <Badge className={getAttendanceStatusColor(record.status)}>
           {ATTENDANCE_STATUS_LABELS[record.status]}

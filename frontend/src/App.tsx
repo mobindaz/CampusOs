@@ -5,63 +5,75 @@ import { GuestGuard } from './router/guards/GuestGuard';
 import { PageSpinner } from './components/shared/PageSpinner';
 import { DashboardLayout } from './layouts/DashboardLayout';
 
+// Helper for type-safe dynamic imports
+function lazyImport<T extends React.ComponentType<any>>(
+  factory: () => Promise<any>,
+  name?: string
+) {
+  return React.lazy(async () => {
+    const module = await factory();
+    const Component = name ? module[name] || module.default : module.default || Object.values(module)[0];
+    return { default: Component };
+  });
+}
+
 // Auth pages
-const LoginPage = React.lazy(() => import('./features/auth/pages/LoginPage').then(m => ({ default: m.LoginPage || m.default })));
-const ForgotPasswordPage = React.lazy(() => import('./features/auth/pages/ForgotPasswordPage').then(m => ({ default: m.ForgotPasswordPage || m.default })));
-const ResetPasswordPage = React.lazy(() => import('./features/auth/pages/ResetPasswordPage').then(m => ({ default: m.ResetPasswordPage || m.default })));
-const VerifyEmailPage = React.lazy(() => import('./features/auth/pages/VerifyEmailPage').then(m => ({ default: m.VerifyEmailPage || m.default })));
-const NotFoundPage = React.lazy(() => import('./components/shared/NotFoundPage').then(m => ({ default: m.NotFoundPage || m.default })));
-const ForbiddenPage = React.lazy(() => import('./components/shared/ForbiddenPage').then(m => ({ default: m.ForbiddenPage || m.default })));
+const LoginPage = lazyImport(() => import('./features/auth/pages/LoginPage'), 'LoginPage');
+const ForgotPasswordPage = lazyImport(() => import('./features/auth/pages/ForgotPasswordPage'), 'ForgotPasswordPage');
+const ResetPasswordPage = lazyImport(() => import('./features/auth/pages/ResetPasswordPage'), 'ResetPasswordPage');
+const VerifyEmailPage = lazyImport(() => import('./features/auth/pages/VerifyEmailPage'), 'VerifyEmailPage');
+const NotFoundPage = lazyImport(() => import('./components/shared/NotFoundPage'), 'NotFoundPage');
+const ForbiddenPage = lazyImport(() => import('./components/shared/ForbiddenPage'), 'ForbiddenPage');
 
-// 18 ERP Module pages with exact file and export matching
-const StudentsListPage = React.lazy(() => import('./features/students/pages/StudentsListPage').then(m => ({ default: m.StudentsListPage || m.default })));
-const StudentDetailPage = React.lazy(() => import('./features/students/pages/StudentDetailPage').then(m => ({ default: m.StudentDetailPage || m.default })));
+// 18 ERP Module pages with exact file matching
+const StudentsListPage = lazyImport(() => import('./features/students/pages/StudentsListPage'), 'StudentsListPage');
+const StudentDetailPage = lazyImport(() => import('./features/students/pages/StudentDetailPage'), 'StudentDetailPage');
 
-const TeachersListPage = React.lazy(() => import('./features/teachers/pages/TeachersListPage').then(m => ({ default: m.TeachersListPage || m.default })));
-const TeacherDetailPage = React.lazy(() => import('./features/teachers/pages/TeacherDetailPage').then(m => ({ default: m.TeacherDetailPage || m.default })));
+const TeachersListPage = lazyImport(() => import('./features/teachers/pages/TeachersListPage'), 'TeachersListPage');
+const TeacherDetailPage = lazyImport(() => import('./features/teachers/pages/TeacherDetailPage'), 'TeacherDetailPage');
 
-const AttendanceListPage = React.lazy(() => import('./features/attendance/pages/AttendanceListPage').then(m => ({ default: m.AttendanceListPage || m.default })));
-const MarkAttendancePage = React.lazy(() => import('./features/attendance/pages/MarkAttendancePage').then(m => ({ default: m.MarkAttendancePage || m.default })));
+const AttendanceListPage = lazyImport(() => import('./features/attendance/pages/AttendanceListPage'), 'AttendanceListPage');
+const MarkAttendancePage = lazyImport(() => import('./features/attendance/pages/MarkAttendancePage'), 'MarkAttendancePage');
 
-const LibraryListPage = React.lazy(() => import('./features/library/pages/LibraryListPage').then(m => ({ default: m.LibraryListPage || m.default })));
-const BookDetailPage = React.lazy(() => import('./features/library/pages/BookDetailPage').then(m => ({ default: m.BookDetailPage || m.default })));
+const LibraryListPage = lazyImport(() => import('./features/library/pages/LibraryListPage'), 'LibraryListPage');
+const BookDetailPage = lazyImport(() => import('./features/library/pages/BookDetailPage'), 'BookDetailPage');
 
-const ExamsListPage = React.lazy(() => import('./features/exams/pages/ExamsListPage').then(m => ({ default: m.ExamsListPage || m.default })));
-const ExamDetailPage = React.lazy(() => import('./features/exams/pages/ExamDetailPage').then(m => ({ default: m.ExamDetailPage || m.default })));
+const ExamsListPage = lazyImport(() => import('./features/exams/pages/ExamsListPage'), 'ExamsListPage');
+const ExamDetailPage = lazyImport(() => import('./features/exams/pages/ExamDetailPage'), 'ExamDetailPage');
 
-const FeesListPage = React.lazy(() => import('./features/fees/pages/FeesListPage').then(m => ({ default: m.FeesListPage || m.default })));
-const FeeInvoiceDetailPage = React.lazy(() => import('./features/fees/pages/FeeInvoiceDetailPage').then(m => ({ default: m.FeeInvoiceDetailPage || m.default })));
+const FeesListPage = lazyImport(() => import('./features/fees/pages/FeesListPage'), 'FeesListPage');
+const FeeInvoiceDetailPage = lazyImport(() => import('./features/fees/pages/FeeInvoiceDetailPage'), 'FeeInvoiceDetailPage');
 
-const PlacementListPage = React.lazy(() => import('./features/placement/pages/PlacementListPage').then(m => ({ default: m.PlacementListPage || m.default })));
-const PlacementDriveDetailPage = React.lazy(() => import('./features/placement/pages/PlacementDriveDetailPage').then(m => ({ default: m.PlacementDriveDetailPage || m.default })));
+const PlacementListPage = lazyImport(() => import('./features/placement/pages/PlacementListPage'), 'PlacementListPage');
+const PlacementDriveDetailPage = lazyImport(() => import('./features/placement/pages/PlacementDriveDetailPage'), 'PlacementDriveDetailPage');
 
-const ComplaintsListPage = React.lazy(() => import('./features/complaints/pages/ComplaintsListPage').then(m => ({ default: m.ComplaintsListPage || m.default })));
-const ComplaintDetailPage = React.lazy(() => import('./features/complaints/pages/ComplaintDetailPage').then(m => ({ default: m.ComplaintDetailPage || m.default })));
+const ComplaintsListPage = lazyImport(() => import('./features/complaints/pages/ComplaintsListPage'), 'ComplaintsListPage');
+const ComplaintDetailPage = lazyImport(() => import('./features/complaints/pages/ComplaintDetailPage'), 'ComplaintDetailPage');
 
-const MarketplaceListPage = React.lazy(() => import('./features/marketplace/pages/MarketplaceListPage').then(m => ({ default: m.MarketplaceListPage || m.default })));
-const MarketplaceItemDetailPage = React.lazy(() => import('./features/marketplace/pages/MarketplaceItemDetailPage').then(m => ({ default: m.MarketplaceItemDetailPage || m.default })));
+const MarketplaceListPage = lazyImport(() => import('./features/marketplace/pages/MarketplaceListPage'), 'MarketplaceListPage');
+const MarketplaceItemDetailPage = lazyImport(() => import('./features/marketplace/pages/MarketplaceItemDetailPage'), 'MarketplaceItemDetailPage');
 
-const BusListPage = React.lazy(() => import('./features/bus/pages/BusListPage').then(m => ({ default: m.BusListPage || m.default })));
-const BusRouteDetailPage = React.lazy(() => import('./features/bus/pages/BusRouteDetailPage').then(m => ({ default: m.BusRouteDetailPage || m.default })));
+const BusListPage = lazyImport(() => import('./features/bus/pages/BusListPage'), 'BusListPage');
+const BusRouteDetailPage = lazyImport(() => import('./features/bus/pages/BusRouteDetailPage'), 'BusRouteDetailPage');
 
-const HostelListPage = React.lazy(() => import('./features/hostel/pages/HostelListPage').then(m => ({ default: m.HostelListPage || m.default })));
-const HostelRoomDetailPage = React.lazy(() => import('./features/hostel/pages/HostelRoomDetailPage').then(m => ({ default: m.HostelRoomDetailPage || m.default })));
+const HostelListPage = lazyImport(() => import('./features/hostel/pages/HostelListPage'), 'HostelListPage');
+const HostelRoomDetailPage = lazyImport(() => import('./features/hostel/pages/HostelRoomDetailPage'), 'HostelRoomDetailPage');
 
-const DepartmentsListPage = React.lazy(() => import('./features/departments/pages/DepartmentsListPage').then(m => ({ default: m.DepartmentsListPage || m.default })));
-const DepartmentDetailPage = React.lazy(() => import('./features/departments/pages/DepartmentDetailPage').then(m => ({ default: m.DepartmentDetailPage || m.default })));
+const DepartmentsListPage = lazyImport(() => import('./features/departments/pages/DepartmentsListPage'), 'DepartmentsListPage');
+const DepartmentDetailPage = lazyImport(() => import('./features/departments/pages/DepartmentDetailPage'), 'DepartmentDetailPage');
 
-const EventsListPage = React.lazy(() => import('./features/events/pages/EventsListPage').then(m => ({ default: m.EventsListPage || m.default })));
-const EventDetailPage = React.lazy(() => import('./features/events/pages/EventDetailPage').then(m => ({ default: m.EventDetailPage || m.default })));
+const EventsListPage = lazyImport(() => import('./features/events/pages/EventsListPage'), 'EventsListPage');
+const EventDetailPage = lazyImport(() => import('./features/events/pages/EventDetailPage'), 'EventDetailPage');
 
-const NotificationsAdminPage = React.lazy(() => import('./features/notifications/pages/NotificationsAdminPage').then(m => ({ default: m.NotificationsAdminPage || m.default })));
-const NotificationInboxPage = React.lazy(() => import('./features/notifications/pages/NotificationInboxPage').then(m => ({ default: m.NotificationInboxPage || m.default })));
+const NotificationsAdminPage = lazyImport(() => import('./features/notifications/pages/NotificationsAdminPage'), 'NotificationsAdminPage');
+const NotificationInboxPage = lazyImport(() => import('./features/notifications/pages/NotificationInboxPage'), 'NotificationInboxPage');
 
-const TCListPage = React.lazy(() => import('./features/tc/pages/TCListPage').then(m => ({ default: m.TCListPage || m.default })));
-const TCDetailPage = React.lazy(() => import('./features/tc/pages/TCDetailPage').then(m => ({ default: m.TCDetailPage || m.default })));
-const TCVerifyPage = React.lazy(() => import('./features/tc/pages/TCVerifyPage').then(m => ({ default: m.TCVerifyPage || m.default })));
+const TCListPage = lazyImport(() => import('./features/tc/pages/TcDashboardPage'), 'TcDashboardPage');
+const TCDetailPage = lazyImport(() => import('./features/tc/pages/TcApplicationDetailPage'), 'TcApplicationDetailPage');
+const TCVerifyPage = lazyImport(() => import('./features/tc/pages/TcVerifyPage'), 'TcVerifyPage');
 
-const ReportsDashboardPage = React.lazy(() => import('./features/reports/pages/ReportsDashboardPage').then(m => ({ default: m.ReportsDashboardPage || m.default })));
-const AdminDashboardPage = React.lazy(() => import('./features/admin/pages/AdminDashboardPage').then(m => ({ default: m.AdminDashboardPage || m.default })));
+const ReportsDashboardPage = lazyImport(() => import('./features/reports/pages/ReportsDashboardPage'), 'ReportsDashboardPage');
+const AdminDashboardPage = lazyImport(() => import('./features/admin/pages/AdminDashboardPage'), 'AdminDashboardPage');
 
 export const AppRoutes: React.FC = () => {
   return (

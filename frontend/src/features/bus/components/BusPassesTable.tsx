@@ -1,5 +1,5 @@
 import React from 'react';
-import { format } from 'date-fns';
+import { formatDate } from '../../../lib/helpers/dateHelpers';
 import { Eye, Edit2, Ban, CheckCircle } from 'lucide-react';
 import { BusPass, PassStatus, getPassStatusColor, PASS_STATUS_LABELS } from '../../../types/bus.types';
 import { cn } from '../../../lib/cn';
@@ -59,7 +59,7 @@ export const BusPassesTable: React.FC<BusPassesTableProps> = ({ passes, isLoadin
               </td>
               <td className="px-6 py-4">
                 <div className="text-sm text-slate-300">
-                  {format(new Date(pass.validFrom), 'dd MMM yyyy')} - {format(new Date(pass.validTo), 'dd MMM yyyy')}
+                  {formatDate(pass.validFrom)} - {formatDate(pass.validTo)}
                 </div>
               </td>
               <td className="px-6 py-4">

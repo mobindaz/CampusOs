@@ -159,7 +159,7 @@ export const DashboardLayout: React.FC = () => {
 
           <div className="flex items-center gap-3">
             {/* Notification Bell Dropdown Component */}
-            <NotificationBell />
+            <NotificationBell userId={user?.id || 'static-admin-001'} />
 
             {/* Role Badge */}
             <div className="hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs font-medium">

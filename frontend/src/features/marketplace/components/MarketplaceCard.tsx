@@ -2,7 +2,6 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { MapPin, Eye, Clock } from 'lucide-react';
-import { formatDistanceToNow } from 'date-fns';
 import { 
   MarketplaceItemListItem, 
   ITEM_CATEGORY_LABELS, 
@@ -84,7 +83,7 @@ export const MarketplaceCard: React.FC<MarketplaceCardProps> = ({ item }) => {
           <div className="flex items-center text-xs text-slate-500 mt-2 gap-4">
             <span className="flex items-center">
               <Clock size={12} className="mr-1" />
-              {formatDistanceToNow(new Date(item.createdAt), { addSuffix: true })}
+              {new Date(item.createdAt).toLocaleDateString()}
             </span>
             <span className="flex items-center">
               <Eye size={12} className="mr-1" />

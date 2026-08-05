@@ -1,5 +1,4 @@
 import React from 'react';
-import { formatDistanceToNow } from 'date-fns';
 import { Phone, MessageSquare, IndianRupee } from 'lucide-react';
 import { useItemInquiries } from '../hooks/useMyListings';
 import { Modal } from '../../../components/shared/Modal';
@@ -33,7 +32,7 @@ export const ItemInquiriesModal: React.FC<ItemInquiriesModalProps> = ({ isOpen, 
                 <div>
                   <h4 className="font-bold text-white text-lg">{inquiry.buyerName}</h4>
                   <span className="text-xs text-slate-400">
-                    {formatDistanceToNow(new Date(inquiry.createdAt), { addSuffix: true })}
+                    {new Date(inquiry.createdAt).toLocaleString()}
                   </span>
                 </div>
                 {inquiry.offerPrice && (

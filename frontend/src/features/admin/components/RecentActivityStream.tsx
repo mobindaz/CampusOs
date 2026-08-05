@@ -3,7 +3,6 @@ import { motion } from 'framer-motion';
 import { useAdminDashboard } from '../hooks/useAdminDashboard';
 import { AuditSeverity } from '../../../types/admin.types';
 import { cn } from '../../../lib/cn';
-import { formatDistanceToNow } from 'date-fns';
 
 export const RecentActivityStream: React.FC = () => {
     const { data, isLoading } = useAdminDashboard();
@@ -39,7 +38,7 @@ export const RecentActivityStream: React.FC = () => {
                                     {log.userName} • {log.entityName}
                                 </p>
                                 <p className="text-xs text-slate-500 mt-1">
-                                    {formatDistanceToNow(new Date(log.timestamp), { addSuffix: true })}
+                                    {new Date(log.timestamp).toLocaleString()}
                                 </p>
                             </div>
                         </motion.div>

@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { studentsApi } from '../../../api/endpoints/students.api';
 import { StudentsQueryParams } from '../../../types/student.types';
-import { format } from 'date-fns';
 import { toast } from 'sonner';
 
 export function useExportStudents() {
@@ -12,7 +11,8 @@ export function useExportStudents() {
     try {
       const blob = await studentsApi.exportStudents(params);
       const ext = params.format === 'excel' ? 'xlsx' : 'pdf';
-      const filename = `Students_Export_${format(new Date(), 'yyyyMMdd_HHmmss')}.${ext}`;
+      const dateStr = new Date().toISOString().slice(0, 10);
+      const filename = `Students_Export_${dateStr}.${ext}`;
       
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
