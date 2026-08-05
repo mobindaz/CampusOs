@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { AuthLayout } from '../../layouts/AuthLayout/AuthLayout';
+import { AuthLayout } from '../../../layouts/AuthLayout/AuthLayout';
 import { ForgotPasswordForm } from '../components/ForgotPasswordForm';
 
 export const ForgotPasswordPage: React.FC = () => {

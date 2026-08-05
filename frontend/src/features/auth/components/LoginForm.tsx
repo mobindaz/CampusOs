@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { motion } from 'framer-motion';
-import { Mail, Lock, Eye, EyeOff } from 'lucide-react';
+import { User as UserIcon, Lock, Eye, EyeOff, KeyRound } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Input } from '../../../components/ui/Input/Input';
 import { Button } from '../../../components/ui/Button/Button';
@@ -39,18 +39,27 @@ export const LoginForm: React.FC = () => {
       animate="visible"
       className="glass-card p-8 rounded-2xl w-full max-w-sm mx-auto"
     >
-      <motion.div variants={itemVariants} className="text-center mb-8">
+      <motion.div variants={itemVariants} className="text-center mb-6">
         <h2 className="text-2xl font-bold text-white mb-2">Welcome Back</h2>
         <p className="text-gray-400 text-sm">Sign in to Campus Life OS</p>
       </motion.div>
 
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+      {/* Temporary Static Login Notice */}
+      <motion.div variants={itemVariants} className="mb-6 p-3 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-xs text-indigo-300 flex items-start gap-2.5">
+        <KeyRound className="w-4 h-4 text-indigo-400 shrink-0 mt-0.5" />
+        <div>
+          <span className="font-semibold block text-indigo-200">Offline / Static Mode Available</span>
+          <span className="text-[11px] text-indigo-300/80">Username: <code className="text-white font-mono bg-indigo-950/60 px-1 py-0.5 rounded">admin</code> | Password: <code className="text-white font-mono bg-indigo-950/60 px-1 py-0.5 rounded">admin@static</code></span>
+        </div>
+      </motion.div>
+
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
         <motion.div variants={itemVariants}>
           <Input
-            label="Email Address"
-            type="email"
-            placeholder="Enter your email"
-            leftIcon={<Mail className="w-5 h-5" />}
+            label="Email or Username"
+            type="text"
+            placeholder="admin or email@campuslife.edu"
+            leftIcon={<UserIcon className="w-5 h-5" />}
             error={errors.email?.message}
             {...register('email')}
           />

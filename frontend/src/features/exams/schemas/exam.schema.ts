@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { ExamType } from '../../../types/exam.types';
 
-export const createExamSchema = z.object({
+export const baseExamObject = z.object({
   title: z.string().min(3, 'Title is required and must be at least 3 characters'),
   type: z.nativeEnum(ExamType, { required_error: 'Exam Type is required' }),
   courseId: z.string().min(1, 'Course is required'),
@@ -16,7 +16,9 @@ export const createExamSchema = z.object({
   academicYear: z.string().min(4, 'Academic year is required'),
   instructions: z.string().optional(),
   invigilatorId: z.string().optional(),
-}).refine(data => {
+});
+
+export const createExamSchema = baseExamObject.refine(data => {
   return data.passingMarks <= data.totalMarks;
 }, {
   message: "Passing marks cannot be greater than total marks",
@@ -25,7 +27,7 @@ export const createExamSchema = z.object({
 
 export type CreateExamFormValues = z.infer<typeof createExamSchema>;
 
-export const updateExamSchema = createExamSchema.partial();
+export const updateExamSchema = baseExamObject.partial();
 export type UpdateExamFormValues = z.infer<typeof updateExamSchema>;
 
 export const enterMarkSchema = z.object({

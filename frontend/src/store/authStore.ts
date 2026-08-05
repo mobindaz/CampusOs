@@ -7,6 +7,7 @@ interface AuthStore extends AuthState {
   setAuth: (user: User, accessToken: string) => void;
   setAccessToken: (accessToken: string) => void;
   clearAuth: () => void;
+  logout: () => void;
   setLoading: (isLoading: boolean) => void;
 }
 
@@ -27,6 +28,8 @@ export const useAuthStore = create<AuthStore>()(
         setAccessToken: (accessToken) =>
           set({ accessToken }),
         clearAuth: () =>
+          set({ ...initialState, isLoading: false }),
+        logout: () =>
           set({ ...initialState, isLoading: false }),
         setLoading: (isLoading) =>
           set({ isLoading }),

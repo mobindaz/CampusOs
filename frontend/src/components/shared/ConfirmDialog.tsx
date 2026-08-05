@@ -11,6 +11,7 @@ interface ConfirmDialogProps {
   title: string;
   message: React.ReactNode;
   confirmLabel?: string;
+  confirmText?: string;
   confirmVariant?: 'danger' | 'primary';
   isLoading?: boolean;
 }
@@ -22,9 +23,11 @@ export function ConfirmDialog({
   title,
   message,
   confirmLabel = 'Confirm',
+  confirmText,
   confirmVariant = 'danger',
   isLoading = false
 }: ConfirmDialogProps) {
+  const labelText = confirmText || confirmLabel;
   return (
     <Modal isOpen={isOpen} onClose={onClose} title={title} size="sm">
       <div className="flex flex-col items-center text-center">
@@ -43,7 +46,7 @@ export function ConfirmDialog({
             disabled={isLoading}
             className="flex-1"
           >
-            {isLoading ? 'Processing...' : confirmLabel}
+            {isLoading ? 'Processing...' : labelText}
           </Button>
         </div>
       </div>

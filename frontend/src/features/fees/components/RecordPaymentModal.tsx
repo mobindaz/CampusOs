@@ -1,5 +1,5 @@
 import React from 'react';
-import { useForm } from 'react-form'; // Note: Based on instructions, maybe use react-hook-form? I will use react-hook-form.
+import { useForm } from 'react-hook-form';
 import { useForm as useRHForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { motion, AnimatePresence } from 'framer-motion';

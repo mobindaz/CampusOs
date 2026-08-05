@@ -69,7 +69,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
           <span className="mr-2 flex items-center">{leftIcon}</span>
         )}
         <span className={clsx("flex items-center", isLoading && "opacity-0 absolute")}>
-          {children}
+          {children as React.ReactNode}
         </span>
         {!isLoading && rightIcon && (
           <span className="ml-2 flex items-center">{rightIcon}</span>

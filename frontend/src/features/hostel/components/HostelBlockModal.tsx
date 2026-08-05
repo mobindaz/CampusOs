@@ -1,5 +1,5 @@
 import React from 'react';
-import { useForm } from 'react-form-hooks'; // Assuming a standard approach or react-hook-form
+import { useForm } from 'react-hook-form';
 import { useForm as useHookForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { createHostelBlockSchema, CreateHostelBlockFormValues } from '../schemas/hostel.schema';

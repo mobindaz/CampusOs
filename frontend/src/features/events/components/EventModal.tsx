@@ -1,6 +1,6 @@
 // EventModal component for creating/editing events
 import React, { useEffect } from 'react';
-import { useForm } from 'react-form-hook';
+import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { createEventSchema, CreateEventFormValues } from '../schemas/event.schema';
 import { EventType } from '../../../types/event.types';

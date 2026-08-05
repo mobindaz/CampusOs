@@ -178,3 +178,14 @@ export function getStageIcon(stageType: ClearanceStageType): string {
     default: return 'Circle';
   }
 }
+
+// Compatibility Aliases
+export type TcApplication = TCApplication;
+export type TcStats = TCStats;
+export type TcStepStatus = StageStatus;
+export type TcApplicationStep = TCClearanceStage;
+export type TcApprovalHistory = TCHistoryLog;
+export type TcApprovalAction = TCHistoryLog;
+export type TcWorkflowTemplate = TCWorkflowConfig;
+export const getTcStepStatusColor = getStageStatusColor;
+

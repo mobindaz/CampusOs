@@ -5,8 +5,8 @@ import { motion } from 'framer-motion';
 interface PaginationProps {
   currentPage: number;
   totalPages: number;
-  totalCount: number;
-  pageSize: number;
+  totalCount?: number;
+  pageSize?: number;
   onPageChange: (page: number) => void;
   onPageSizeChange?: (size: number) => void;
 }
@@ -14,8 +14,8 @@ interface PaginationProps {
 export function Pagination({
   currentPage,
   totalPages,
-  totalCount,
-  pageSize,
+  totalCount = totalPages * 10,
+  pageSize = 10,
   onPageChange,
   onPageSizeChange
 }: PaginationProps) {
@@ -40,12 +40,12 @@ export function Pagination({
     return range;
   };
 
-  if (totalCount === 0) return null;
+  if (totalPages <= 0) return null;
 
   return (
     <div className="flex flex-col sm:flex-row items-center justify-between py-3 px-4 border-t border-white/5 bg-[#172033]">
       <div className="flex items-center text-sm text-gray-400 mb-4 sm:mb-0">
-        <span>Showing {startCount}-{endCount} of {totalCount} students</span>
+        <span>Showing {startCount}-{endCount} of {totalCount} records</span>
         {onPageSizeChange && (
           <select 
             className="ml-4 bg-[#1E293B] border border-white/10 rounded-md py-1 px-2 text-white text-sm focus:outline-none focus:border-indigo-500/50"

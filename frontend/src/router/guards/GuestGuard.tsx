@@ -15,7 +15,7 @@ export const GuestGuard: React.FC<GuestGuardProps> = ({ children }) => {
   }
 
   if (isAuthenticated) {
-    return <Navigate to="/dashboard" replace />;
+    return <Navigate to="/reports" replace />;
   }
 
   return <>{children}</>;

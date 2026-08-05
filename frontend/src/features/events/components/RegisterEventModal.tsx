@@ -1,5 +1,5 @@
 import React from 'react';
-import { useForm } from 'react-form-hook'; // simulated import
+import { useForm } from 'react-hook-form';
 import { X } from 'lucide-react';
 // import useAuthStore from '../../../store/authStore';
 

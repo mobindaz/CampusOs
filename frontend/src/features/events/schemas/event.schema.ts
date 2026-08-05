@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { EventType } from '../../../types/event.types';
 
-export const createEventSchema = z.object({
+export const baseEventObject = z.object({
   title: z.string().min(3, 'Title is required'),
   description: z.string().min(10, 'Description must be at least 10 characters'),
   eventType: z.nativeEnum(EventType),
@@ -18,7 +18,9 @@ export const createEventSchema = z.object({
   entryFee: z.number().min(0, 'Entry fee cannot be negative'),
   tags: z.array(z.string()).default([]),
   departmentId: z.string().optional()
-}).refine(data => {
+});
+
+export const createEventSchema = baseEventObject.refine(data => {
   if (data.isOnline && !data.meetingUrl) {
     return false;
   }
@@ -35,7 +37,7 @@ export const createEventSchema = z.object({
   path: ['endDate']
 });
 
-export const updateEventSchema = createEventSchema.partial();
+export const updateEventSchema = baseEventObject.partial();
 
 export const registerForEventSchema = z.object({
   eventId: z.string().min(1, 'Event ID is required'),

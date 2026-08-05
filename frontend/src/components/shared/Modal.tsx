@@ -9,10 +9,11 @@ interface ModalProps {
   title: string;
   children: React.ReactNode;
   size?: 'sm' | 'md' | 'lg' | 'xl' | 'full';
+  maxWidth?: string;
   hideClose?: boolean;
 }
 
-export function Modal({ isOpen, onClose, title, children, size = 'md', hideClose = false }: ModalProps) {
+export function Modal({ isOpen, onClose, title, children, size = 'md', maxWidth, hideClose = false }: ModalProps) {
   useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && isOpen) onClose();
@@ -46,7 +47,7 @@ export function Modal({ isOpen, onClose, title, children, size = 'md', hideClose
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
             className={cn(
               "relative w-full bg-[#1E293B] border border-white/10 rounded-2xl shadow-2xl flex flex-col max-h-full overflow-hidden",
-              sizeClasses[size]
+              maxWidth ? maxWidth : sizeClasses[size]
             )}
           >
             <div className="flex items-center justify-between p-6 border-b border-white/10">

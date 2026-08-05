@@ -71,4 +71,10 @@ export const tcApi = {
     });
     return response.data;
   },
+
+  getApplicationById: async (id: string): Promise<TCApplication> => tcApi.getById(id),
+  getMyApplications: async (studentId: string): Promise<PaginatedList<TCApplication>> => tcApi.getApplications({ studentId }),
+  processStep: async (id: string, data: any): Promise<TCApplication> => tcApi.clearStage(id, data),
+  getWorkflowTemplates: async (): Promise<TCWorkflowConfig> => tcApi.getWorkflowConfig(),
+  applyForTc: async (data: any): Promise<TCApplication> => tcApi.apply(data),
 };

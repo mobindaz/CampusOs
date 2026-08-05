@@ -8,6 +8,8 @@ export const axiosInstance = axios.create({
   },
 });
 
+export default axiosInstance;
+
 let isRefreshing = false;
 let failedQueue: Array<{ resolve: (value?: unknown) => void; reject: (reason?: any) => void }> = [];
 

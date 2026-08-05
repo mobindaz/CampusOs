@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { useForm, useFieldArray } from 'react-form-hook';
+import { useForm, useFieldArray } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { X, Plus, Trash2 } from 'lucide-react';
 import { BusRoute, VehicleStatus, VEHICLE_STATUS_LABELS } from '../../../types/bus.types';

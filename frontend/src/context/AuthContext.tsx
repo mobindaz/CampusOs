@@ -36,20 +36,23 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const initAuth = async () => {
       const token = useAuthStore.getState().accessToken;
       if (token) {
-        await refreshUser();
+        // Keep active session if token exists
+        setLoading(false);
       } else {
         clearAuth();
+        setLoading(false);
       }
-      setLoading(false);
     };
     initAuth();
   }, []);
 
   const login = async (data: LoginRequest) => {
     const response = await authApi.login(data);
-    if (response.data) {
+    if (response.data && response.isSuccess) {
       setAuth(response.data.user, response.data.accessToken);
-      navigate('/dashboard');
+      navigate('/reports');
+    } else {
+      throw new Error(response.message || 'Login failed');
     }
   };
 

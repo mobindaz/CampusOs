@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { AuthLayout } from '../../layouts/AuthLayout/AuthLayout';
+import { AuthLayout } from '../../../layouts/AuthLayout/AuthLayout';
 import { ResetPasswordForm } from '../components/ResetPasswordForm';
 import { ShieldAlert } from 'lucide-react';
 

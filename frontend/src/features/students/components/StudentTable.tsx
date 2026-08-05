@@ -1,5 +1,5 @@
 import React from 'react';
-import { UsersX } from 'lucide-react';
+import { UserX } from 'lucide-react';
 import { StudentListItem } from '../../../types/student.types';
 import { EmptyState } from '../../../components/shared/EmptyState';
 import { StudentTableRow } from './StudentTableRow';
