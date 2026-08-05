@@ -1,4 +1,4 @@
-import axiosInstance from './axiosInstance';
+import axiosInstance from '../axiosInstance';
 import {
   CampusEvent,
   EventRegistration,
@@ -7,7 +7,7 @@ import {
   RegisterForEventRequest,
   EventStats,
   EventsQueryParams
-} from '../types/event.types';
+} from '../../types/event.types';
 
 export interface PaginatedList<T> {
   items: T[];

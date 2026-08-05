@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { formatDate } from '../../../lib/helpers/dateHelpers';
 import { useParams, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowLeft, MapPin, Clock, ShieldCheck, Tag, Info, AlertTriangle, Eye, Image as ImageIcon } from 'lucide-react';
@@ -145,7 +146,7 @@ export const MarketplaceItemDetailPage: React.FC = () => {
               </div>
               <div>
                 <p className="text-sm text-slate-500 mb-1">Listed On</p>
-                <p className="font-medium text-slate-200">{format(new Date(item.createdAt), 'MMM d, yyyy')}</p>
+                <p className="font-medium text-slate-200">{formatDate(item.createdAt)}</p>
               </div>
               <div>
                 <p className="text-sm text-slate-500 mb-1">Views</p>

@@ -53,7 +53,7 @@ export const EventDetailPage: React.FC = () => {
                 <section>
                   <h3 className="text-sm font-semibold text-gray-400 mb-3 uppercase tracking-wider">Tags</h3>
                   <div className="flex flex-wrap gap-2">
-                    {event.tags.map(tag => (
+                    {event.tags.map((tag: string) => (
                       <span key={tag} className="flex items-center text-xs text-gray-300 bg-gray-800 px-3 py-1.5 rounded-lg border border-gray-700">
                         <Tag className="w-3 h-3 mr-1.5" /> {tag}
                       </span>

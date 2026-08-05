@@ -54,7 +54,7 @@ export function StudentTable({
   }
 
   if (students.length === 0) {
-    return <EmptyState icon={UsersX} title="No students found" description="Adjust your filters or add a new student." />;
+    return <EmptyState icon={UserX} title="No students found" description="Adjust your filters or add a new student." />;
   }
 
   const allSelected = students.length > 0 && selectedIds.length === students.length;

@@ -1,4 +1,4 @@
-import axiosInstance from './axiosInstance';
+import axiosInstance from '../axiosInstance';
 import {
   ExamListItem,
   ExamDetail,
@@ -10,7 +10,7 @@ import {
   ReportCard,
   ExamStats,
   ExamsQueryParams,
-} from '../types/exam.types';
+} from '../../types/exam.types';
 
 export interface PaginatedList<T> {
   items: T[];

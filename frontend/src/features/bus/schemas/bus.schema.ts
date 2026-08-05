@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { VehicleStatus } from '../../../../types/bus.types';
+import { VehicleStatus } from '../../../types/bus.types';
 
 export const createBusRouteSchema = z.object({
   routeNumber: z.string().min(1, 'Route number is required'),

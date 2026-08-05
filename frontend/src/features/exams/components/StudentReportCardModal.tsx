@@ -65,7 +65,7 @@ export const StudentReportCardModal: React.FC<StudentReportCardModalProps> = ({
               </tr>
             </thead>
             <tbody>
-              {reportCard.results.map((result, idx) => (
+              {reportCard.results.map((result: any, idx: number) => (
                 <tr key={idx} className="border-b border-slate-200">
                   <td className="py-2 px-3">{result.courseCode}</td>
                   <td className="py-2 px-3">{result.courseName}</td>

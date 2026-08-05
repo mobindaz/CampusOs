@@ -1,8 +1,8 @@
 // Export API
-export { hostelApi } from '../api/endpoints/hostel.api';
+export { hostelApi } from '../../api/endpoints/hostel.api';
 
 // Export Types
-export * from '../types/hostel.types';
+export * from '../../types/hostel.types';
 
 // Export Pages
 export { HostelListPage } from './pages/HostelListPage';

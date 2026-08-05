@@ -35,8 +35,8 @@ export const RoomTableRow: React.FC<RoomTableRowProps> = ({ room, onAllocate }) 
       <td className="p-4 text-sm text-slate-300">${room.monthlyRent}/mo</td>
       <td className="p-4">
         <div className="flex gap-2 text-slate-400">
-          {room.hasAC && <Wind className="w-4 h-4 text-cyan-400" title="AC" />}
-          {room.hasAttachedBath && <Droplets className="w-4 h-4 text-blue-400" title="Attached Bath" />}
+          {room.hasAC && <span title="AC"><Wind className="w-4 h-4 text-cyan-400" /></span>}
+          {room.hasAttachedBath && <span title="Attached Bath"><Droplets className="w-4 h-4 text-blue-400" /></span>}
         </div>
       </td>
       <td className="p-4">

@@ -1,6 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { tcApi } from '../../api/endpoints/tc.api';
-import { TcApplication, TcWorkflowTemplate } from '../../types/tc.types';
+import { tcApi } from '../../../api/endpoints/tc.api';
+import { TcApplication, TcWorkflowTemplate } from '../../../types/tc.types';
 
 export const useTcApplications = (params: any) => {
   return useQuery({ queryKey: ['tc-applications', params], queryFn: () => tcApi.getApplications(params) });

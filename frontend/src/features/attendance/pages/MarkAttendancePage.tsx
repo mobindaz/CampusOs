@@ -19,7 +19,7 @@ export const MarkAttendancePage: React.FC = () => {
   const navigate = useNavigate();
   const [courseId, setCourseId] = useState('course-1');
   const [type, setType] = useState<AttendanceType>(AttendanceType.ClassLecture);
-  const [date, setDate] = useState(format(new Date(), 'yyyy-MM-dd'));
+  const [date, setDate] = useState(new Date().toISOString().slice(0, 10));
   const [isGridVisible, setIsGridVisible] = useState(false);
 
   const handleStart = () => {

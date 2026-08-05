@@ -3,7 +3,7 @@ export * from '../../types/marketplace.types';
 export * from './schemas/marketplace.schema';
 
 // API & Hooks
-export * from '../api/endpoints/marketplace.api';
+export * from '../../api/endpoints/marketplace.api';
 export * from './hooks/useMarketplaceItems';
 export * from './hooks/useMarketplaceItem';
 export * from './hooks/useCreateMarketplaceItem';
@@ -16,7 +16,7 @@ export * from './hooks/useMarketplaceStats';
 export * from './hooks/useExportMarketplace';
 
 // Components
-export * from './components/MarketplaceStats';
+export { MarketplaceStats as MarketplaceStatsComponent } from './components/MarketplaceStats';
 export * from './components/MarketplaceFilters';
 export * from './components/MarketplaceCard';
 export * from './components/MarketplaceGrid';

@@ -178,7 +178,7 @@ export const ExamsListPage: React.FC = () => {
           title="Delete Exam"
           message={`Are you sure you want to delete "${examToDelete?.title}"? This action cannot be undone.`}
           confirmText="Delete"
-          isDanger
+          confirmVariant="danger"
         />
 
         <ConfirmDialog

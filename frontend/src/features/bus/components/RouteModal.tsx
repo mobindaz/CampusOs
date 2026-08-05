@@ -76,13 +76,13 @@ export const RouteModal: React.FC<RouteModalProps> = ({ isOpen, onClose, route }
 
   const onSubmit = (data: CreateBusRouteFormValues) => {
     if (route) {
-      updateMutation.mutate({ id: route.id, data }, {
+      updateMutation.mutate({ id: route.id, data: data as any }, {
         onSuccess: () => {
           onClose();
         }
       });
     } else {
-      createMutation.mutate(data, {
+      createMutation.mutate(data as any, {
         onSuccess: () => {
           onClose();
         }
