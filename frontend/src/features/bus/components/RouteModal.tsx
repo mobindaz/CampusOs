@@ -45,8 +45,8 @@ export const RouteModal: React.FC<RouteModalProps> = ({ isOpen, onClose, route }
   });
 
   const { fields, append, remove } = useFieldArray({
-    control,
-    name: "stops"
+    control: control as any,
+    name: "stops" as any
   });
 
   useEffect(() => {
@@ -157,7 +157,7 @@ export const RouteModal: React.FC<RouteModalProps> = ({ isOpen, onClose, route }
           </div>
           <button
             type="button"
-            onClick={() => append('')}
+            onClick={() => append('' as any)}
             className="mt-2 text-sm text-indigo-400 flex items-center gap-1 hover:text-indigo-300"
           >
             <Plus className="w-4 h-4" /> Add Stop
