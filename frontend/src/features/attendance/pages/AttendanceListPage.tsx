@@ -43,7 +43,7 @@ export const AttendanceListPage: React.FC = () => {
         </div>
       </div>
 
-      <div className="flex space-x-1 bg-[#1E293B] p-1 rounded-xl w-max border border-slate-800">
+      <div className="flex space-x-1 bg-[#1E293B] p-1 rounded-xl w-max border border-slate-800 overflow-x-auto">
         <button
           onClick={() => setActiveTab('logs')}
           className={`flex items-center space-x-2 px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
@@ -52,6 +52,15 @@ export const AttendanceListPage: React.FC = () => {
         >
           <FileText size={16} />
           <span>Logs & Reports</span>
+        </button>
+        <button
+          onClick={() => setActiveTab('mark')}
+          className={`flex items-center space-x-2 px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+            activeTab === 'mark' ? 'bg-[#0F172A] text-indigo-400 shadow' : 'text-slate-400 hover:text-slate-200'
+          }`}
+        >
+          <ClipboardList size={16} />
+          <span>Department / Semester / Subject / Faculty Matrix</span>
         </button>
       </div>
 

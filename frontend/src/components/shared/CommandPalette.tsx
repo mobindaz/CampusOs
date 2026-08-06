@@ -12,6 +12,7 @@ interface CommandItem {
 }
 
 const COMMANDS: CommandItem[] = [
+  { id: 'ai-assistant', title: 'AI Student Assistant & Study Planner', category: 'AI Intelligence', path: '/reports', icon: Command },
   { id: 'students', title: 'Student Management Directory', category: 'Modules', path: '/students', icon: GraduationCap },
   { id: 'teachers', title: 'Teacher & Faculty Roster', category: 'Modules', path: '/teachers', icon: Users },
   { id: 'attendance', title: 'Class Attendance Grid', category: 'Modules', path: '/attendance', icon: Calendar },

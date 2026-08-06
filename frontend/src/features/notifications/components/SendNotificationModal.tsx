@@ -36,17 +36,44 @@ export const SendNotificationModal: React.FC<{ isOpen: boolean; onClose: () => v
             <label className="block text-sm font-medium text-slate-300 mb-1">Message</label>
             <textarea required rows={4} value={formData.message} onChange={e => setFormData({...formData, message: e.target.value})} className="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-white" />
           </div>
-          <div className="grid grid-cols-2 gap-4">
+          {/* Multi-Channel Selection */}
+          <div>
+            <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Delivery Channels</label>
+            <div className="flex flex-wrap gap-3 text-xs">
+              {['In-App', 'Email (SMTP)', 'SMS (Twilio/AWS)', 'Mobile Push', 'WhatsApp Business (Ready)'].map((ch) => (
+                <label key={ch} className="flex items-center gap-2 px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-slate-200 cursor-pointer">
+                  <input type="checkbox" defaultChecked className="rounded border-slate-600 text-indigo-600 focus:ring-0 bg-slate-950" />
+                  {ch}
+                </label>
+              ))}
+            </div>
+          </div>
+
+          {/* Audience Targeting */}
+          <div className="grid grid-cols-3 gap-3">
             <div>
-              <label className="block text-sm font-medium text-slate-300 mb-1">Type</label>
-              <select value={formData.notificationType} onChange={e => setFormData({...formData, notificationType: Number(e.target.value)})} className="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-white">
-                {Object.entries(NOTIFICATION_TYPE_LABELS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+              <label className="block text-xs font-medium text-slate-300 mb-1">Target Role</label>
+              <select className="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-xs text-white">
+                <option value="">All Roles</option>
+                <option value="Student">Students Only</option>
+                <option value="Faculty">Faculty Only</option>
+                <option value="Parent">Parents Only</option>
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-slate-300 mb-1">Priority</label>
-              <select value={formData.priority} onChange={e => setFormData({...formData, priority: Number(e.target.value)})} className="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-white">
-                {Object.entries(PRIORITY_LABELS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+              <label className="block text-xs font-medium text-slate-300 mb-1">Target Department</label>
+              <select className="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-xs text-white">
+                <option value="">All Departments</option>
+                <option value="CSE">Computer Science</option>
+                <option value="EE">Electrical Eng</option>
+                <option value="ME">Mechanical Eng</option>
+              </select>
+            </div>
+            <div>
+              <label className="block text-xs font-medium text-slate-300 mb-1">Target Semester</label>
+              <select className="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-xs text-white">
+                <option value="">All Semesters</option>
+                {[1,2,3,4,5,6,7,8].map(s => <option key={s} value={s}>Semester {s}</option>)}
               </select>
             </div>
           </div>

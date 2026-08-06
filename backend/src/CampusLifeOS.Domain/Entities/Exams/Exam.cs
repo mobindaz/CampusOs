@@ -22,6 +22,10 @@ public class Exam : AuditableEntity
     public TimeOnly EndTime { get; private set; }
     public decimal TotalMarks { get; private set; }
     public decimal PassingMarks { get; private set; }
+    public int Credits { get; private set; } = 3;
+    public bool IsUniversityExam { get; private set; } = false;
+    public string? QuestionPaperUrl { get; private set; }
+    public string? HallTicketTemplateUrl { get; private set; }
     public string Venue { get; private set; } = null!;
     public ExamStatus Status { get; private set; }
     

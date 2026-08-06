@@ -27,8 +27,13 @@ public class Teacher : AuditableEntity
     public Designation Designation { get; private set; }
     public EmploymentType EmploymentType { get; private set; }
     public TeacherStatus Status { get; private set; }
+    public Guid? UserId { get; private set; }
     public Guid DepartmentId { get; private set; }
     public string DepartmentName { get; private set; } = string.Empty;
+    public string? AssignedDepartmentIdsJson { get; private set; }
+    public int WeeklyWorkloadHours { get; private set; } = 18;
+    public string? AssignedClassesJson { get; private set; }
+    public string? TimetableScheduleJson { get; private set; }
     public DateOnly JoiningDate { get; private set; }
     public decimal Salary { get; private set; }
     public string? OfficeRoomNumber { get; private set; }
@@ -187,6 +192,17 @@ public class Teacher : AuditableEntity
             var oldStatus = Status;
             Status = status;
             AddDomainEvent(new TeacherStatusChangedDomainEvent(Id, oldStatus, status));
+        }
+    }
+
+    public void UpdateWorkloadAndTimetable(int workloadHours, string? assignedClassesJson, string? timetableScheduleJson, string? assignedDepartmentIdsJson = null)
+    {
+        WeeklyWorkloadHours = workloadHours;
+        AssignedClassesJson = assignedClassesJson;
+        TimetableScheduleJson = timetableScheduleJson;
+        if (!string.IsNullOrEmpty(assignedDepartmentIdsJson))
+        {
+            AssignedDepartmentIdsJson = assignedDepartmentIdsJson;
         }
     }
 

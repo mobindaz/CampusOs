@@ -17,11 +17,11 @@ public class Notification : AuditableEntity
     public NotificationTargetType TargetType { get; private set; }
     
     public Guid? TargetId { get; private set; }
-    public string? TargetName { get; private set; }
-    public Guid SenderUserId { get; private set; }
-    public string SenderName { get; private set; } = string.Empty;
-    public string? ActionUrl { get; private set; }
-    
+    public string ChannelFlagsJson { get; private set; } = "[\"InApp\",\"Email\"]"; // InApp, Email, SMS, Push, WhatsApp
+    public Guid? TargetDepartmentId { get; private set; }
+    public int? TargetSemester { get; private set; }
+    public string? TargetRole { get; private set; } // "Student" | "Faculty" | "Parent"
+    public string? WhatsAppTemplateId { get; private set; }
     public DateTime? ScheduledAt { get; private set; }
     public DateTime? SentAt { get; private set; }
     public DateTime? ExpiresAt { get; private set; }

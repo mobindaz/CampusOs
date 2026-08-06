@@ -15,13 +15,18 @@ public class FeeInvoice : AuditableEntity
     public FeeType FeeType { get; private set; }
     public string AcademicYear { get; private set; } = string.Empty;
     public int Semester { get; private set; }
+    public Guid DepartmentId { get; private set; }
+    public string FeeCategoryName { get; private set; } = "Tuition Fee";
     public decimal TotalAmount { get; private set; }
     public decimal DiscountAmount { get; private set; }
+    public decimal ScholarshipAmount { get; private set; }
     public decimal NetAmount { get; private set; }
     public decimal PaidAmount { get; private set; }
     public decimal DueAmount { get; private set; }
     public DateOnly DueDate { get; private set; }
     public PaymentStatus Status { get; private set; }
+    public string? OnlineGatewayRef { get; private set; }
+    public string? ReceiptPdfUrl { get; private set; }
 
     private readonly List<FeePayment> _payments = new();
     public IReadOnlyCollection<FeePayment> Payments => _payments.AsReadOnly();

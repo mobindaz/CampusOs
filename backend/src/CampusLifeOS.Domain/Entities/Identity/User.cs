@@ -98,10 +98,24 @@ namespace CampusLifeOS.Domain.Entities.Identity
             }
         }
 
-        public void Unlock()
+        public void AssignRole(Guid roleId)
         {
-            FailedLoginAttempts = 0;
-            LockoutEndsAt = null;
+            RoleId = roleId;
+        }
+
+        public void Deactivate()
+        {
+            Status = UserStatus.Inactive;
+        }
+
+        public void Activate()
+        {
+            Status = UserStatus.Active;
+        }
+
+        public void Lock(int durationMinutes = 60)
+        {
+            LockoutEndsAt = DateTime.UtcNow.AddMinutes(durationMinutes);
         }
 
         public bool IsLockedOut()

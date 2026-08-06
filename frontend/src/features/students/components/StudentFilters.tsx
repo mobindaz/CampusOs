@@ -95,6 +95,22 @@ export function StudentFilters({ filters, onFiltersChange, onReset, isOpen, onCl
               </div>
             </div>
 
+            {/* Dynamic Department Filter */}
+            <div>
+              <label className="text-sm font-medium text-gray-300 block mb-2">Department Scope</label>
+              <select
+                value={filters.departmentId || ''}
+                onChange={(e) => updateFilter('departmentId', e.target.value || undefined)}
+                className="w-full px-3 py-2 bg-[#0F172A] border border-white/10 rounded-lg text-slate-200 text-sm focus:outline-none focus:border-indigo-500"
+              >
+                <option value="">All Master Departments</option>
+                <option value="dept-cs">Computer Science & Engineering</option>
+                <option value="dept-ee">Electrical Engineering</option>
+                <option value="dept-me">Mechanical Engineering</option>
+                <option value="dept-ba">Business Administration</option>
+              </select>
+            </div>
+
           </div>
 
           <div className="p-4 border-t border-white/10 flex space-x-3">

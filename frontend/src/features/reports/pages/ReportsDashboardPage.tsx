@@ -28,14 +28,45 @@ export const ReportsDashboardPage = () => {
     { id: 4, label: 'Campus Services', icon: Briefcase },
   ];
 
+  const [selectedPersona, setSelectedPersona] = useState<'SuperAdmin' | 'Principal' | 'HOD' | 'Teacher' | 'Student' | 'Parent' | 'DepartmentAdmin'>('SuperAdmin');
+
   return (
     <div className="min-h-screen bg-[#0F172A] p-6 lg:p-8 space-y-6">
+      {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="text-2xl lg:text-3xl font-bold text-white tracking-tight">Enterprise Analytics</h1>
-          <p className="text-slate-400 mt-1 text-sm">Comprehensive overview of institution performance and metrics.</p>
+          <h1 className="text-2xl lg:text-3xl font-bold text-white tracking-tight">Enterprise Analytics & Dashboards</h1>
+          <p className="text-slate-400 mt-1 text-sm">Real-time statistics, department-wise analytics, widgets, and KPI metrics.</p>
         </div>
         <ExportReportMenu currentFilters={filters} />
+      </div>
+
+      {/* Role Persona Dashboard Switcher */}
+      <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 flex flex-wrap gap-2 items-center justify-between shadow-lg">
+        <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Active Dashboard View:</span>
+        <div className="flex flex-wrap gap-1.5">
+          {[
+            { id: 'SuperAdmin', label: 'Super Admin' },
+            { id: 'Principal', label: 'Principal' },
+            { id: 'HOD', label: 'HOD Scope' },
+            { id: 'Teacher', label: 'Teacher' },
+            { id: 'Student', label: 'Student Portal' },
+            { id: 'Parent', label: 'Parent Portal' },
+            { id: 'DepartmentAdmin', label: 'Department Admin' },
+          ].map((p) => (
+            <button
+              key={p.id}
+              onClick={() => setSelectedPersona(p.id as any)}
+              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+                selectedPersona === p.id
+                  ? 'bg-indigo-600 text-white shadow-md shadow-indigo-500/20'
+                  : 'bg-slate-800 text-slate-400 hover:text-slate-200 hover:bg-slate-700'
+              }`}
+            >
+              {p.label}
+            </button>
+          ))}
+        </div>
       </div>
 
       <AnalyticsFilters filters={filters} setFilters={setFilters} />

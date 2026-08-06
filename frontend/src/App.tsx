@@ -74,6 +74,11 @@ const TCVerifyPage = lazyImport(() => import('./features/tc/pages/TcVerifyPage')
 
 const ReportsDashboardPage = lazyImport(() => import('./features/reports/pages/ReportsDashboardPage'), 'ReportsDashboardPage');
 const AdminDashboardPage = lazyImport(() => import('./features/admin/pages/AdminDashboardPage'), 'AdminDashboardPage');
+const OrganizationManagementPage = lazyImport(() => import('./features/admin/pages/OrganizationManagementPage'), 'OrganizationManagementPage');
+const RoleManagementPage = lazyImport(() => import('./features/admin/pages/RoleManagementPage'), 'RoleManagementPage');
+const MenuManagementPage = lazyImport(() => import('./features/admin/pages/MenuManagementPage'), 'MenuManagementPage');
+const DynamicExcelImportPage = lazyImport(() => import('./features/admin/pages/DynamicExcelImportPage'), 'DynamicExcelImportPage');
+const SaaSCollegeManagementPage = lazyImport(() => import('./features/admin/pages/SaaSCollegeManagementPage'), 'SaaSCollegeManagementPage');
 
 export const AppRoutes: React.FC = () => {
   return (
@@ -125,6 +130,11 @@ export const AppRoutes: React.FC = () => {
           <Route path="/tc" element={<TCListPage />} />
           <Route path="/tc/:id" element={<TCDetailPage />} />
           <Route path="/admin" element={<AdminDashboardPage />} />
+          <Route path="/admin/organization" element={<OrganizationManagementPage />} />
+          <Route path="/admin/roles" element={<RoleManagementPage />} />
+          <Route path="/admin/menus" element={<MenuManagementPage />} />
+          <Route path="/admin/excel-import" element={<DynamicExcelImportPage />} />
+          <Route path="/admin/saas/colleges" element={<SaaSCollegeManagementPage />} />
         </Route>
 
         {/* Fallback Error Pages */}

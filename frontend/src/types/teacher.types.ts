@@ -48,6 +48,10 @@ export interface TeacherListItem {
   designation: Designation;
   departmentId: string;
   departmentName: string;
+  assignedDepartmentIds?: string[];
+  weeklyWorkloadHours?: number;
+  assignedClasses?: string[];
+  timetableSchedule?: any[];
   status: TeacherStatus;
   qualification: Qualification;
   avatarUrl?: string;

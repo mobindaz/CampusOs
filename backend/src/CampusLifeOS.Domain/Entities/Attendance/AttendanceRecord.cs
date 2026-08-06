@@ -24,7 +24,12 @@ public class AttendanceRecord : AuditableEntity
     public AttendanceType Type { get; private set; }
     public Guid MarkedByUserId { get; private set; }
     public string MarkedByName { get; private set; } = string.Empty;
-    public string? Remarks { get; private set; }
+    public Guid? SemesterId { get; private set; }
+    public Guid? SubjectId { get; private set; }
+    public Guid? TeacherId { get; private set; }
+    public string AttendanceMethod { get; private set; } = "Manual"; // "Manual" | "QRCounter" | "BiometricDevice" | "AutoPredicted"
+    public string? BiometricDeviceId { get; private set; }
+    public bool PredictedShortageWarning { get; private set; } = false;
     public TimeOnly? TimeIn { get; private set; }
     public TimeOnly? TimeOut { get; private set; }
 

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using CampusLifeOS.Domain.Common;
 using CampusLifeOS.Domain.Enumerations;
@@ -17,6 +17,13 @@ public class Book : AuditableEntity
     public int TotalCopies { get; private set; }
     public int AvailableCopies { get; private set; }
     public string RackLocation { get; private set; } = default!;
+    public string? Barcode { get; private set; }
+    public string? QRCode { get; private set; }
+    public bool IsDigitalBook { get; private set; } = false;
+    public string? EBookPdfUrl { get; private set; }
+    public Guid? DepartmentId { get; private set; }
+    public int ReservationsCount { get; private set; } = 0;
+    public decimal DailyFineRate { get; private set; } = 5.0m;
     public string? CoverImageUrl { get; private set; }
     public decimal Price { get; private set; }
     public BookStatus Status { get; private set; }

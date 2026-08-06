@@ -69,6 +69,21 @@ namespace CampusLifeOS.Infrastructure.Persistence
         public DbSet<CampusLifeOS.Domain.Entities.TC.TCHistoryLog> TCHistoryLogs => Set<CampusLifeOS.Domain.Entities.TC.TCHistoryLog>();
         public DbSet<CampusLifeOS.Domain.Entities.Admin.SystemSetting> SystemSettings => Set<CampusLifeOS.Domain.Entities.Admin.SystemSetting>();
         public DbSet<CampusLifeOS.Domain.Entities.Admin.AuditLog> AuditLogs => Set<CampusLifeOS.Domain.Entities.Admin.AuditLog>();
+        public DbSet<CampusLifeOS.Domain.Entities.Admin.ExcelMappingTemplate> ExcelMappingTemplates => Set<CampusLifeOS.Domain.Entities.Admin.ExcelMappingTemplate>();
+
+        // Enterprise Organizational Hierarchy & Dynamic Role / Menu DbSets
+        public DbSet<CampusLifeOS.Domain.Entities.Departments.College> Colleges => Set<CampusLifeOS.Domain.Entities.Departments.College>();
+        public DbSet<CampusLifeOS.Domain.Entities.Departments.Branch> Branches => Set<CampusLifeOS.Domain.Entities.Departments.Branch>();
+        public DbSet<CampusLifeOS.Domain.Entities.Departments.AcademicYear> AcademicYears => Set<CampusLifeOS.Domain.Entities.Departments.AcademicYear>();
+        public DbSet<CampusLifeOS.Domain.Entities.Departments.Semester> Semesters => Set<CampusLifeOS.Domain.Entities.Departments.Semester>();
+        public DbSet<CampusLifeOS.Domain.Entities.Departments.Batch> Batches => Set<CampusLifeOS.Domain.Entities.Departments.Batch>();
+        public DbSet<CampusLifeOS.Domain.Entities.Departments.Section> Sections => Set<CampusLifeOS.Domain.Entities.Departments.Section>();
+        public DbSet<CampusLifeOS.Domain.Entities.Departments.Subject> Subjects => Set<CampusLifeOS.Domain.Entities.Departments.Subject>();
+        public DbSet<CampusLifeOS.Domain.Entities.Departments.Building> Buildings => Set<CampusLifeOS.Domain.Entities.Departments.Building>();
+        public DbSet<CampusLifeOS.Domain.Entities.Departments.Classroom> Classrooms => Set<CampusLifeOS.Domain.Entities.Departments.Classroom>();
+        public DbSet<UserDepartment> UserDepartments => Set<UserDepartment>();
+        public DbSet<MenuItem> MenuItems => Set<MenuItem>();
+        public DbSet<RoleMenuAccess> RoleMenuAccesses => Set<RoleMenuAccess>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

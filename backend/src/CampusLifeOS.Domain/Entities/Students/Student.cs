@@ -28,16 +28,20 @@ public class Student : AuditableEntity
     public Category Category { get; private set; }
     public string? MotherTongue { get; private set; }
 
-    // Academic
-    public DateOnly AdmissionDate { get; private set; }
-    public AdmissionType AdmissionType { get; private set; }
-    public StudentStatus Status { get; private set; }
+    // Academic & Organizational Hierarchy
+    public Guid? CollegeId { get; private set; }
     public Guid DepartmentId { get; private set; }
+    public Guid? ProgramId { get; private set; }
+    public Guid? SemesterId { get; private set; }
+    public Guid? SectionId { get; private set; }
+    public Guid? BatchId { get; private set; }
+    public Guid? AcademicYearId { get; private set; }
     public string ProgramName { get; private set; } = string.Empty;
     public int Semester { get; private set; }
     public string AcademicYear { get; private set; } = string.Empty;
     public string? Section { get; private set; }
     public string? RollNumber { get; private set; }
+    public string? CustomFieldsJson { get; private set; }
 
     // Address
     public string CurrentAddressLine1 { get; private set; } = string.Empty;
@@ -197,6 +201,21 @@ public class Student : AuditableEntity
     public void SetProfilePhoto(string url)
     {
         ProfilePhotoUrl = url;
+    }
+
+    public void AssignMasterHierarchy(Guid? collegeId, Guid? programId, Guid? semesterId, Guid? sectionId, Guid? batchId, Guid? academicYearId)
+    {
+        CollegeId = collegeId;
+        ProgramId = programId;
+        SemesterId = semesterId;
+        SectionId = sectionId;
+        BatchId = batchId;
+        AcademicYearId = academicYearId;
+    }
+
+    public void UpdateCustomFields(string? customFieldsJson)
+    {
+        CustomFieldsJson = customFieldsJson;
     }
 
     public void Activate() => ChangeStatus(StudentStatus.Active);

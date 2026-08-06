@@ -84,19 +84,25 @@ export const ExamsListPage: React.FC = () => {
             <p className="text-slate-400 mt-1">Manage exam schedules, results, and student performance.</p>
           </div>
           
-          <div className="flex items-center gap-3">
-            <ExportExamMenu filters={filters} />
-            <button
-              onClick={() => {
-                setExamToEdit(null);
-                setIsFormOpen(true);
-              }}
-              className="flex items-center px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg transition-colors"
-            >
-              <Plus className="w-4 h-4 mr-2" />
-              Schedule Exam
-            </button>
-          </div>
+          <div className="flex items-center space-x-3">
+          <button className="flex items-center space-x-2 bg-slate-800 hover:bg-slate-700 text-slate-200 px-3.5 py-2 rounded-lg text-xs font-medium border border-slate-700">
+            <span>Hall Tickets & Roll Slips</span>
+          </button>
+          <button className="flex items-center space-x-2 bg-slate-800 hover:bg-slate-700 text-slate-200 px-3.5 py-2 rounded-lg text-xs font-medium border border-slate-700">
+            <span>Question Paper Bank</span>
+          </button>
+          {activeTab === 'schedule' && <ExportExamMenu filters={filters} />}
+          <button
+            onClick={() => {
+              setExamToEdit(null);
+              setIsFormOpen(true);
+            }}
+            className="flex items-center space-x-2 bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg transition-colors text-sm font-medium"
+          >
+            <Plus size={18} />
+            <span>Schedule Exam</span>
+          </button>
+        </div>
         </div>
 
         <AnimatePresence mode="wait">

@@ -30,6 +30,10 @@ axiosInstance.interceptors.request.use(
     if (token && config.headers) {
       config.headers.Authorization = `Bearer ${token}`;
     }
+    const collegeId = localStorage.getItem('active_college_id');
+    if (collegeId && config.headers) {
+      config.headers['X-College-Id'] = collegeId;
+    }
     return config;
   },
   (error) => Promise.reject(error)

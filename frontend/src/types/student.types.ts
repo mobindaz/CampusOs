@@ -13,8 +13,18 @@ export interface StudentListItem {
   phoneNumber: string;
   departmentId: string;
   departmentName: string;
+  collegeId?: string;
+  collegeName?: string;
+  programId?: string;
   programName: string;
+  semesterId?: string;
   semester: number;
+  sectionId?: string;
+  section?: string;
+  batchId?: string;
+  academicYearId?: string;
+  academicYear?: string;
+  customFields?: Record<string, any>;
   status: StudentStatus;
   gender: Gender;
   avatarUrl?: string;

@@ -19,7 +19,8 @@ public class Department : AuditableEntity
     public string RoomNumber { get; private set; }
     public int TotalFaculty { get; private set; }
     public int TotalStudents { get; private set; }
-    public DepartmentStatus Status { get; private set; }
+    public Guid? CollegeId { get; private set; }
+    public virtual College? College { get; private set; }
     public ICollection<CourseProgram> Programs { get; private set; }
 
     private Department()
